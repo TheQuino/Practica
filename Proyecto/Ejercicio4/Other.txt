@@ -1,0 +1,12 @@
+Comandos Principales de Git:
+
+1- git add: Agrega los archivos modificados al "área de preparación" (Staging Area). Prepara los cambios para que entren en el próximo commit.
+2- git commit -m "mensaje": Guarda una "foto" o captura del estado actual de los archivos que agregaste con git add, asignándole una nota o mensaje explicativo.
+3- git push: Sube tus commits locales desde tu computadora al repositorio remoto en la nube (por ejemplo, a GitHub).
+4- git checkout: Sirve para moverte entre distintas ramas (git checkout nombre-rama) o para deshacer cambios en un archivo volviendo a una versión anterior.
+5- git pull: Descarga e integra automáticamente los últimos cambios que estén en el repositorio de GitHub hacia tu computadora local (es una combinación de traer datos y fusionarlos).
+6- git status: Te muestra el estado actual del proyecto: qué archivos modificaste, cuáles están listos para hacer commit y en qué rama estás parado.
+7- git rebase -i: Abre un menú interactivo para reorganizar, editar, juntar (squash) o eliminar commits antiguos del historial antes de subirlos.
+8- git reset: Vuelve el estado del repositorio a un commit anterior. Puede usarse para sacar archivos del staging area o para descartar cambios recientes.
+9- git merge: Une o fusiona el historial y los cambios de otra rama dentro de la rama en la que estás trabajando actualmente.
+10- git log: Muestra una lista cronológica con el historial de todos los commits realizados (con su autor, fecha y mensaje).

@@ -1,0 +1,86 @@
+GUÍA RÁPIDA: ESTRUCTURA DE UN PROYECTO JAVA CON MAVEN
+
+================================================================================
+
+Maven funciona bajo el principio de "convención sobre configuración": en lugar de
+
+obligarte a configurar dónde está cada archivo, define una estructura estándar fija
+
+para que cualquier entorno (VS Code, IntelliJ, servidores, Git) sepa dónde buscar
+
+cada pieza del proyecto.
+
+1. LAS 3 GRANDES ZONAS DEL PROYECTO
+
+[pom.xml] -> El "plano" y lista de dependencias (Project Object Model)
+
+  - Define la versión de Java con la que se compila el proyecto (ej. Java 25).
+
+  - Lista las librerías externas necesarias (ej. Driver JDBC de PostgreSQL, Lombok).
+
+  - Maven lee este archivo y descarga automáticamente esas librerías sin que
+
+    tengas que bajar archivos .jar a mano.
+
+
+[src/] (Source) -> Tu código fuente
+
+  - Es todo lo que vos escribís a mano. Es lo único que se sube a Git.
+
+  - Se divide en dos ramas principales:
+
+    * src/main/java/
+
+      Contiene el código productivo de tu aplicación. Adentro se organiza en
+
+      paquetes (ej. com/config, com/deso/model, com/deso/dao), que son carpetas
+
+      para separar responsabilidades y evitar conflictos entre nombres de clases.
+
+
+    * src/main/resources/
+
+      Contiene archivos complementarios que NO son código Java, pero que la
+
+      aplicación necesita al ejecutarse (scripts .sql, archivos .properties,
+
+      plantillas, imágenes o textos).
+
+
+    * src/test/java/
+
+      Contiene el código de pruebas automatizadas (JUnit). Permite probar la
+
+      lógica del sistema sin mezclar los tests con el código real de producción.
+
+
+[target/] -> La carpeta de salida (generada automáticamente)
+
+  - Nunca se edita a mano ni se sube a Git (se puede borrar y regenerar siempre).
+
+  - Cuando compilás, Maven traduce tus archivos .java a bytecode (.class) y los
+
+    guarda acá adentro:
+
+    * target/classes/
+
+      Tus clases de src/main/java ya compiladas (.class), listas para ejecutarse.
+
+
+    * target/test-classes/
+
+      Tus clases de prueba (src/test/java) compiladas.
+
+
+    * target/generated-sources/
+
+      Código fuente generado automáticamente antes de compilar (por ejemplo,
+
+      cuando Lombok genera los getters, setters y constructores invisibles).
+
+
+
+2. ¿POR QUÉ APARECEN DOS VISTAS EN VS CODE? (Explorer vs Java Projects)
+
+
+================================================================================

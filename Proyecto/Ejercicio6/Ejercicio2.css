@@ -1,0 +1,66 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía moderna */
+  background: linear-gradient(90deg, rgba(224,242,254,1) 0%, rgba(186,230,253,1) 100%);
+  color: #1e293b;       /* Gris oscuro para el texto general (cansa menos que el negro puro) */
+  max-width: 800px;     /* Evita que las cajas se estiren demasiado en pantallas grandes */
+  margin: 0 auto;       /* Centra toda la página horizontalmente */
+  padding: 20px;        /* Espacio interno para que no toque los bordes de la ventana */
+  line-height: 1.6;     /* Mejora el interlineado de los párrafos */
+}
+
+h1 {
+  text-align: center;
+  color: #0369a1;       /* Azul oscuro acorde a la temática de viajes */
+  margin-bottom: 20px;
+}
+
+img {
+  display: block;
+  margin: 0 auto 25px auto; /* Centra la foto y le deja aire abajo */
+  max-width: 100%;          /* Evita que la imagen se desborde si es muy ancha */
+  width: 450px;             /* Tamaño prolijo */
+  border-radius: 12px;      /* Bordes redondeados */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Sombra suave */
+}
+
+li {
+  margin-bottom: 8px;   /* Separa los renglones de las listas */
+}
+
+a {
+  color: #0284c7;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline; /* Se subraya solo al pasar el mouse */
+}
+
+.seccion-servicios {
+  background-color: #d4edda;
+  color: #155724;
+  border: 2px solid #28a745;
+  padding: 15px 25px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.seccion-cancelacion {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 2px solid #dc3545;
+  padding: 15px 25px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Selector de ID (recordá agregar id="contacto" en esa <section> del HTML) */
+#contacto {
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.6); /* Fondo blanco semitransparente */
+  padding: 15px;
+  border-radius: 8px;
+}

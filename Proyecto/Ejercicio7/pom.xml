@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    
+    <!-- Versión del estándar POM que utiliza Maven (siempre es 4.0.0) -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ===================================================================== -->
+    <!-- 1. COORDENADAS DEL PROYECTO (Identificación única de tu aplicación)   -->
+    <!-- ===================================================================== -->
+    <!-- Dominio invertido de la organización o cátedra -->
+    <groupId>com.deso</groupId>
+    <!-- Nombre del proyecto o módulo -->
+    <artifactId>practica</artifactId>
+    <!-- Versión actual de desarrollo -->
+    <version>1.0-SNAPSHOT</version>
+
+    <!-- ===================================================================== -->
+    <!-- 2. PROPIEDADES GLOBALES (Variables de configuración del entorno)      -->
+    <!-- ===================================================================== -->
+    <properties>
+        <!-- Versión de Java con la que se lee el código fuente y se compila -->
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <!-- Codificación de caracteres para evitar problemas con tildes y eñes -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!-- ===================================================================== -->
+    <!-- 3. DEPENDENCIAS (Librerías externas que Maven descarga solo)          -->
+    <!-- ===================================================================== -->
+    <dependencies>
+        <!-- LOMBOK: Genera getters, setters y constructores automáticamente -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.46</version>
+            <!-- 'provided' indica que solo se necesita al compilar, no al ejecutar -->
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- DRIVER JDBC DE POSTGRESQL: Traduce las consultas Java a PostgreSQL -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.4</version>
+        </dependency>
+    </dependencies>
+
+    <!-- ===================================================================== -->
+    <!-- 4. BUILD / CONSTRUCCIÓN (Cómo compilar y empaquetar el proyecto)      -->
+    <!-- ===================================================================== -->
+    <build>
+        <plugins>
+            <!-- Plugin encargado de compilar los archivos .java -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <!-- Le indica al compilador que procese las anotaciones de Lombok antes de compilar -->
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>1.18.46</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+    <!--Por defecto, Java no sabe hablar con PostgreSQL ni con ningún motor de base de datos; solo trae las interfaces genéricas de JDBC (Connection, PreparedStatement, ResultSet, etc.). Para que Java pueda traducir tus consultas SQL al protocolo de PostgreSQL, necesita un traductor: el Driver JDBC.-->
+
+</project>
